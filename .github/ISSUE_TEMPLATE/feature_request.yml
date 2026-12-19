@@ -1,0 +1,61 @@
+name: Feature request
+description: Suggest an improvement or a new capability for HAM.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the suggestion. HAM keeps a small core on purpose, so the most useful
+        requests start from a concrete problem. Check the ROADMAP.md first; the idea may
+        already be planned.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How could HAM solve it? Include example commands, tool calls or API usage if you can.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Workarounds you use now, or other approaches you thought about.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      multiple: true
+      options:
+        - Spaces, inheritance or mounts
+        - Retrieval and ranking
+        - MCP tools
+        - CLI
+        - Python API
+        - Storage, export or import
+        - Client setup and documentation
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: contribute
+    attributes:
+      label: Would you like to work on this?
+      options:
+        - "Yes, I would like to open a pull request"
+        - "Maybe, with some guidance"
+        - "No"
+    validations:
+      required: true

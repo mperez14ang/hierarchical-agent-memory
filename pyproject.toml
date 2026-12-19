@@ -1,0 +1,72 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hierarchical-agent-memory"
+version = "0.1.0"
+description = "A persistent, hierarchical, portable memory layer for AI agents. Agents are ephemeral. Context persists."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Manuel Pérez Angenscheidt" }]
+requires-python = ">=3.10"
+keywords = ["ai", "agents", "memory", "mcp", "model-context-protocol", "codex", "claude-code"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+dependencies = [
+    # MCP Python SDK 2.x needs Python >= 3.11; Python 3.10 gets the 1.x line, which HAM
+    # also supports (see ham/server.py).
+    "mcp>=2.4,<3; python_version >= '3.11'",
+    "mcp>=1.30,<2; python_version < '3.11'",
+    "tomli>=2; python_version < '3.11'",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-cov>=5", "ruff>=0.6"]
+
+[project.scripts]
+ham = "ham.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/mperez14ang/hierarchical-agent-memory"
+Repository = "https://github.com/mperez14ang/hierarchical-agent-memory"
+Issues = "https://github.com/mperez14ang/hierarchical-agent-memory/issues"
+Changelog = "https://github.com/mperez14ang/hierarchical-agent-memory/blob/main/CHANGELOG.md"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ham"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["ham"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+exclude_also = [
+    "if TYPE_CHECKING:",
+    'if __name__ == "__main__":',
+]

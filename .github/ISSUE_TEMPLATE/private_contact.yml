@@ -1,0 +1,22 @@
+name: Private contact request
+description: Ask the maintainer to contact you privately about a conduct or security concern. Include no details.
+title: "Conduct contact request"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public. Use this form only to ask the maintainer to reach out to you
+        privately, and **do not describe the incident or the problem here**.
+
+        - Conduct report: keep the title "Conduct contact request" (see CODE_OF_CONDUCT.md).
+        - Security problem: prefer the repository's private vulnerability reporting
+          (Security tab, "Report a vulnerability"). If it is not available, change the
+          title to "Security contact request" (see SECURITY.md).
+
+  - type: checkboxes
+    id: no-details
+    attributes:
+      label: Confirmation
+      options:
+        - label: This issue contains no details of the incident or problem.
+          required: true

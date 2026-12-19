@@ -1,0 +1,95 @@
+name: Bug report
+description: Something in HAM does not work as documented.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Please do not include private memory content, secrets
+        or personal data; reduce the example to something you are happy to share publicly.
+
+        Security problems must not be reported here. Follow SECURITY.md instead.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: The smallest set of commands, tool calls or code that shows the problem.
+      placeholder: |
+        1. export HAM_HOME="$(mktemp -d)"
+        2. ham remember "example" --space scratch
+        3. ham recall example --space scratch
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour and output
+      description: Include error messages and tracebacks. This is rendered as code.
+      render: text
+
+  - type: input
+    id: ham-version
+    attributes:
+      label: HAM version
+      description: Output of `ham --version`, or the commit you installed from.
+    validations:
+      required: true
+
+  - type: input
+    id: python-version
+    attributes:
+      label: Python version
+      placeholder: "3.12.1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Linux
+        - macOS
+        - Windows
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Where does it happen?
+      multiple: true
+      options:
+        - CLI
+        - Python API
+        - MCP server with Codex
+        - MCP server with Claude Code
+        - MCP server with another client
+        - Documentation
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional context
+      description: Client version, configuration (with secrets removed), anything else that may help.

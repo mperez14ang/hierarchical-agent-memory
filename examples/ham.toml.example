@@ -1,0 +1,13 @@
+# Example .ham.toml
+#
+# Copy this file to the root of a project as `.ham.toml` (or run `ham init --space ...`).
+# The `ham` CLI and the `ham serve` MCP server use the nearest .ham.toml, searching from
+# the current directory upwards, to decide which space to read and write when no space is
+# given explicitly. `--space`, a tool call's `space` argument and the HAM_SPACE
+# environment variable all take precedence over this file.
+#
+# Space paths are lowercase slash paths: letters, digits, '.', '_' and '-', up to 8
+# levels. Recall in `work/acme/api` also searches `work/acme` and `work`, so put
+# knowledge that applies to many projects in a parent space.
+
+space = "work/acme/api"
